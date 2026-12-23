@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html lang="th">
+<html>
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>ลงชื่อเข้าใช้ - OTOP Thailand น้องเฮ้อ</title>
 
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
@@ -26,13 +24,13 @@
 		.btn-otop {
 			background-color: var(--otop-dark);
 			border-color: var(--otop-dark);
-			color: #fff;
+			color: #ffffff7b;
 			font-size: 18px;
 		}
 		.btn-otop:hover {
-			background-color: #6f4318;
-			border-color: #6f4318;
-			color: #fff;
+			background-color: #ffffff7b;
+			border-color: #acacac;
+			color: #000000;
 		}
 		.btn-tab {
 			background-color: #fff;
@@ -63,32 +61,44 @@
 		footer a {
 			color: #fff;
 		}
+		.btn {
+			background-color: #8b5c2c;
+			color: #fff;
+			border-radius: 50px;
+		}
+		.btn-light:active {
+			background-color: #fff;
+			color: var(--otop-dark);
+			border: 1px solid var(--otop-dark);
+		}
+		.active {
+			background-color: var(--otop-dark);
+			color: #fff;
+		}
 	</style>
 </head>
 
 <body>
 	<nav class="navbar navbar-light bg-light">
 		<div class="container-fluid">
-			<a class="navbar-brand" href="home.html">
+			<a class="navbar-brand" href="index.html">
 				<img src="OTOP_Logo.svg.webp" alt="โลโก้ OTOP" width="50" height="50" class="d-inline-block align-text-top">
 				OTOP Thailand
 			</a>
 			<div class="d-flex align-items-center gap-3">
 				<img src="user.png" alt="ผู้ใช้" class="user-icon">
-				<a href="login.html">ลงชื่อเข้าใช้</a>
+				<a class="btn btn-otop btn-light" href="login-signin.html">ลงชื่อเข้าใช้</a>
 			</div>
 		</div>
 	</nav>
-
-	<ul class="nav justify-content-center border-bottom">
-		<li class="nav-item"><a class="nav-link" href="home.html">หน้าแรก</a></li>
-		<li class="nav-item"><a class="nav-link" href="products.html">สินค้า OTOP</a></li>
-		<li class="nav-item"><a class="nav-link" href="basket.html">ตะกร้า</a></li>
-		<li class="nav-item"><a class="nav-link" href="#">ติดต่อเรา</a></li>
-		<li class="nav-item"><a class="nav-link" href="#">เกี่ยวกับเรา</a></li>
-		<li class="nav-item"><a class="nav-link" href="#">บัญชีของคุณ</a></li>
-	</ul>
-
+		<nav class="bg" style="text-align: center; background-color:#c08952; padding: 10px; border-radius: 10px;">
+			<a class="btn btn-otop btn-light" href="index.html">หน้าแรก</a></li>
+			<a class="btn btn-otop btn-light" href="OTOP.html">สินค้า OTOP</a></li>
+			<a class="btn btn-otop btn-light" href="basket.html">ตะกร้า</a></li>
+			<a class="btn btn-otop btn-light" href="con.html">ติดต่อเรา</a></li>
+			<a class="btn btn-otop btn-light" href="about.html">เกี่ยวกับเรา</a></li>
+			<a class="btn btn-otop btn-light" href="account.html">บัญชีของคุณ</a></li>
+		</nav>
 	<main class="container my-4" style="max-width: 560px;">
 		<h2 class="mb-3 text-center">ลงชื่อเข้าใช้</h2>
 
@@ -151,53 +161,10 @@
 	<footer>
 		<div class="container">
 			<h5>© 2026 OTOP Thailand น้องเฮ้อ. All rights reserved.</h5>
-			<h5><a href="#">เกี่ยวกับเรา</a></h5>
-			<h5><a href="#">นโยบายความเป็นส่วนตัว</a></h5>
-			<h5><a href="#">ข้อกำหนดและเงื่อนไข</a></h5>
+			<h5><a href="about.html">เกี่ยวกับเรา</a></h5>
+			<h5><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></h5>
+			<h5><a href="terms.html">ข้อกำหนดและเงื่อนไข</a></h5>
 		</div>
 	</footer>
-
-	<script>
-		const $ = id => document.getElementById(id);
-
-		function showTab(t) {
-			const isLogin = t === 'login';
-			$('loginForm').hidden = !isLogin;
-			$('regForm').hidden = isLogin;
-			$('tabLogin').classList.toggle('active', isLogin);
-			$('tabReg').classList.toggle('active', !isLogin);
-			document.querySelector('h2').textContent = isLogin ? 'ลงชื่อเข้าใช้' : 'สมัครสมาชิกใหม่';
-		}
-
-		function doLogin(e) {
-			e.preventDefault();
-			const u = $('lu').value.trim();
-			const p = $('lp').value;
-			if (!u || !p) {
-				$('loginMsg').textContent = 'กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';
-				return false;
-			}
-			$('loginMsg').textContent = '';
-			alert('เข้าสู่ระบบสำเร็จ (ตัวอย่าง) ยินดีต้อนรับ ' + u);
-			return false;
-		}
-
-		function doRegister(e) {
-			e.preventDefault();
-			const u = $('ru').value.trim();
-			const n = $('rn').value.trim();
-			const t = $('rt').value.trim();
-			const p = $('rp').value;
-			const msg = $('regMsg');
-			if (!u || !n || !t || !p) { msg.textContent = 'กรุณากรอกข้อมูลให้ครบ'; return false; }
-			if (!/^[0-9\-+ ]{9,15}$/.test(t)) { msg.textContent = 'เบอร์โทรไม่ถูกต้อง'; return false; }
-			if (p.length < 4) { msg.textContent = 'รหัสผ่านสั้นเกินไป'; return false; }
-			if (p !== $('rp2').value) { msg.textContent = 'รหัสผ่านไม่ตรงกัน'; return false; }
-			msg.textContent = '';
-			alert('สมัครสมาชิกสำเร็จ (ตัวอย่าง) ยินดีต้อนรับ ' + n);
-			showTab('login');
-			return false;
-		}
-	</script>
 </body>
 </html>
